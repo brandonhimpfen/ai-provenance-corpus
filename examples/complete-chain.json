@@ -1,0 +1,524 @@
+{
+  "artifact": {
+    "artifact_id": "art_synthetic_brief_001",
+    "artifact_type": "report",
+    "created_at": "2026-07-18T14:00:00Z",
+    "dataset_layer": "synthetic",
+    "status": "published",
+    "current_version": 3,
+    "title": "Synthetic Brief on Retrieval Quality",
+    "language": "en",
+    "creator_type": "hybrid",
+    "collection_method": "Purpose-built reference workflow for schema demonstration",
+    "content_binding": {
+      "algorithm": "sha256",
+      "value": "8f1ac7a9276f31ec0cce6c73c890c7df17bb7820f7a9b5ac22488a0efc8c12a1"
+    },
+    "labels": [
+      "rag",
+      "verification",
+      "reference-chain"
+    ],
+    "metadata": {
+      "content_included": false,
+      "synthetic": true
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_synthetic_paper_001",
+      "source_type": "paper",
+      "title": "Synthetic Study of Retrieval Precision",
+      "uri": "https://example.org/papers/retrieval-precision",
+      "publisher": "Example Research Archive",
+      "authors": [
+        "A. Researcher"
+      ],
+      "publication_date": "2026-01-15",
+      "accessed_at": "2026-07-18T14:01:00Z",
+      "dataset_layer": "synthetic",
+      "license": "CC BY 4.0",
+      "content_binding": {
+        "algorithm": "sha256",
+        "value": "4b32f70977a2a13e91c3e48cd9ef8967e0075f58f78f8eeb5cf0774c912f1b12"
+      },
+      "authority_observation": 0.86,
+      "authority_method": "Synthetic rubric score for demonstration",
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "source_id": "src_synthetic_docs_001",
+      "source_type": "documentation",
+      "title": "Synthetic Vector Search Documentation",
+      "uri": "https://example.org/docs/vector-search",
+      "publisher": "Example Systems",
+      "accessed_at": "2026-07-18T14:01:10Z",
+      "dataset_layer": "synthetic",
+      "license": "CC BY 4.0",
+      "authority_observation": 0.78,
+      "authority_method": "Synthetic rubric score for demonstration",
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "source_id": "src_synthetic_dataset_001",
+      "source_type": "dataset",
+      "title": "Synthetic Retrieval Evaluation Results",
+      "uri": "https://example.org/datasets/retrieval-results",
+      "publisher": "Example Data Lab",
+      "publication_date": "2026-04-02",
+      "accessed_at": "2026-07-18T14:01:20Z",
+      "dataset_layer": "synthetic",
+      "license": "CC0-1.0",
+      "authority_observation": 0.91,
+      "authority_method": "Synthetic rubric score for demonstration",
+      "metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_001_retrieval",
+      "event_type": "retrieval",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:01:30Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_retriever_001",
+        "actor_type": "tool",
+        "role": "retriever",
+        "name": "Synthetic Hybrid Retriever"
+      },
+      "input_version": 0,
+      "source_ids": [
+        "src_synthetic_paper_001",
+        "src_synthetic_docs_001",
+        "src_synthetic_dataset_001"
+      ],
+      "retrieval": {
+        "method": "hybrid",
+        "query_hash": {
+          "algorithm": "sha256",
+          "value": "13cc8b3b67a98090aa83deae0a23f5b4bfad4879249d0e63b8cda74f542d32e1"
+        },
+        "documents_considered": 25,
+        "documents_returned": 3,
+        "latency_ms": 184,
+        "ranking_method": "weighted lexical and embedding score"
+      },
+      "confidence": {
+        "retrieval": 0.88,
+        "method": "Synthetic calibrated relevance estimate"
+      },
+      "duration_ms": 184,
+      "software": [
+        {
+          "name": "reference-retriever",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "event_id": "evt_002_generation",
+      "event_type": "generation",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_model_001",
+        "actor_type": "model",
+        "role": "generator",
+        "name": "Example Language Model"
+      },
+      "input_version": 0,
+      "output_version": 1,
+      "parent_event_ids": [
+        "evt_001_retrieval"
+      ],
+      "source_ids": [
+        "src_synthetic_paper_001",
+        "src_synthetic_docs_001",
+        "src_synthetic_dataset_001"
+      ],
+      "model": {
+        "provider": "Example AI",
+        "name": "example-model",
+        "version": "2026-06",
+        "deployment": "hosted",
+        "parameters": {
+          "temperature": 0.2,
+          "max_output_tokens": 1200
+        }
+      },
+      "confidence": {
+        "retrieval": 0.88,
+        "overall": 0.71,
+        "method": "Synthetic workflow estimate"
+      },
+      "duration_ms": 9230,
+      "notes": "Generated artifact content is not included in the corpus."
+    },
+    {
+      "event_id": "evt_003_citation",
+      "event_type": "citation",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:03:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_citation_tool_001",
+        "actor_type": "tool",
+        "role": "citation_formatter",
+        "name": "Reference Citation Tool"
+      },
+      "input_version": 1,
+      "output_version": 1,
+      "parent_event_ids": [
+        "evt_002_generation"
+      ],
+      "source_ids": [
+        "src_synthetic_paper_001",
+        "src_synthetic_dataset_001"
+      ],
+      "citation": {
+        "citation_ids": [
+          "cit_001",
+          "cit_002"
+        ],
+        "style": "author-date",
+        "support_assessment": "partially_supports"
+      },
+      "confidence": {
+        "citation": 0.74,
+        "method": "Synthetic entailment and source-quality composite"
+      },
+      "duration_ms": 410
+    },
+    {
+      "event_id": "evt_004_edit",
+      "event_type": "edit",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:12:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_editor_001",
+        "actor_type": "human",
+        "role": "editor",
+        "name": "Anonymous Editor 001"
+      },
+      "input_version": 1,
+      "output_version": 2,
+      "parent_event_ids": [
+        "evt_003_citation"
+      ],
+      "edit": {
+        "operation_count": 7,
+        "categories": [
+          "factual",
+          "structural",
+          "citation",
+          "stylistic"
+        ],
+        "change_summary": "Clarified two claims, reorganized one section, and corrected citation placement."
+      },
+      "confidence": {
+        "editorial": 0.83,
+        "overall": 0.8,
+        "method": "Synthetic editor rubric"
+      },
+      "duration_ms": 462000
+    },
+    {
+      "event_id": "evt_005_verification_auto",
+      "event_type": "verification",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:21:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_verifier_001",
+        "actor_type": "tool",
+        "role": "automated_verifier",
+        "name": "Reference Claim Checker"
+      },
+      "input_version": 2,
+      "parent_event_ids": [
+        "evt_004_edit"
+      ],
+      "source_ids": [
+        "src_synthetic_paper_001",
+        "src_synthetic_dataset_001"
+      ],
+      "verification": {
+        "method": "cross_reference",
+        "outcome": "passed_with_changes",
+        "claims_checked": 6,
+        "claims_supported": 5,
+        "notes": "One claim required narrower wording."
+      },
+      "confidence": {
+        "verification": 0.81,
+        "overall": 0.82,
+        "method": "Synthetic claim-level aggregation"
+      },
+      "duration_ms": 2180
+    },
+    {
+      "event_id": "evt_006_edit_final",
+      "event_type": "edit",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:24:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_editor_001",
+        "actor_type": "human",
+        "role": "editor",
+        "name": "Anonymous Editor 001"
+      },
+      "input_version": 2,
+      "output_version": 3,
+      "parent_event_ids": [
+        "evt_005_verification_auto"
+      ],
+      "edit": {
+        "operation_count": 2,
+        "categories": [
+          "factual",
+          "citation"
+        ],
+        "change_summary": "Narrowed an unsupported generalization and attached the supporting dataset citation."
+      },
+      "confidence": {
+        "editorial": 0.91,
+        "overall": 0.89,
+        "method": "Synthetic editor rubric"
+      },
+      "duration_ms": 133000
+    },
+    {
+      "event_id": "evt_007_human_review",
+      "event_type": "human_review",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:30:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_reviewer_001",
+        "actor_type": "human",
+        "role": "reviewer",
+        "name": "Anonymous Reviewer 001"
+      },
+      "input_version": 3,
+      "parent_event_ids": [
+        "evt_006_edit_final"
+      ],
+      "review": {
+        "reviewer_role": "subject reviewer",
+        "decision": "approved",
+        "changes_requested": 0,
+        "rubric": "Accuracy, source support, clarity, and disclosure"
+      },
+      "confidence": {
+        "verification": 0.94,
+        "editorial": 0.93,
+        "overall": 0.92,
+        "method": "Synthetic final review rubric"
+      },
+      "duration_ms": 305000
+    },
+    {
+      "event_id": "evt_008_publication",
+      "event_type": "publication",
+      "artifact_id": "art_synthetic_brief_001",
+      "timestamp": "2026-07-18T14:35:00Z",
+      "dataset_layer": "synthetic",
+      "actor": {
+        "actor_id": "agt_publisher_001",
+        "actor_type": "system",
+        "role": "publisher",
+        "name": "Reference Publishing System"
+      },
+      "input_version": 3,
+      "parent_event_ids": [
+        "evt_007_human_review"
+      ],
+      "publication": {
+        "channel": "synthetic reference archive",
+        "uri": "https://example.org/artifacts/synthetic-brief-001",
+        "visibility": "public"
+      },
+      "duration_ms": 840
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "edge_001",
+      "subject_id": "evt_001_retrieval",
+      "predicate": "retrieved",
+      "object_id": "src_synthetic_paper_001",
+      "created_at": "2026-07-18T14:01:30Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_002",
+      "subject_id": "evt_001_retrieval",
+      "predicate": "retrieved",
+      "object_id": "src_synthetic_docs_001",
+      "created_at": "2026-07-18T14:01:30Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_003",
+      "subject_id": "evt_001_retrieval",
+      "predicate": "retrieved",
+      "object_id": "src_synthetic_dataset_001",
+      "created_at": "2026-07-18T14:01:30Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_004",
+      "subject_id": "evt_002_generation",
+      "predicate": "used",
+      "object_id": "src_synthetic_paper_001",
+      "created_at": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_005",
+      "subject_id": "evt_002_generation",
+      "predicate": "used",
+      "object_id": "src_synthetic_docs_001",
+      "created_at": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_006",
+      "subject_id": "evt_002_generation",
+      "predicate": "used",
+      "object_id": "src_synthetic_dataset_001",
+      "created_at": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_007",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_generated_by",
+      "object_id": "evt_002_generation",
+      "created_at": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_008",
+      "subject_id": "evt_003_citation",
+      "predicate": "cited",
+      "object_id": "src_synthetic_paper_001",
+      "created_at": "2026-07-18T14:03:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_009",
+      "subject_id": "evt_003_citation",
+      "predicate": "cited",
+      "object_id": "src_synthetic_dataset_001",
+      "created_at": "2026-07-18T14:03:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_010",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_revised_by",
+      "object_id": "evt_004_edit",
+      "created_at": "2026-07-18T14:12:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_011",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_verified_by",
+      "object_id": "evt_005_verification_auto",
+      "created_at": "2026-07-18T14:21:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_012",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_revised_by",
+      "object_id": "evt_006_edit_final",
+      "created_at": "2026-07-18T14:24:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_013",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_reviewed_by",
+      "object_id": "evt_007_human_review",
+      "created_at": "2026-07-18T14:30:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_014",
+      "subject_id": "art_synthetic_brief_001",
+      "predicate": "was_published_by",
+      "object_id": "evt_008_publication",
+      "created_at": "2026-07-18T14:35:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_015",
+      "subject_id": "evt_001_retrieval",
+      "predicate": "preceded",
+      "object_id": "evt_002_generation",
+      "created_at": "2026-07-18T14:02:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_016",
+      "subject_id": "evt_002_generation",
+      "predicate": "preceded",
+      "object_id": "evt_003_citation",
+      "created_at": "2026-07-18T14:03:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_017",
+      "subject_id": "evt_003_citation",
+      "predicate": "preceded",
+      "object_id": "evt_004_edit",
+      "created_at": "2026-07-18T14:12:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_018",
+      "subject_id": "evt_004_edit",
+      "predicate": "preceded",
+      "object_id": "evt_005_verification_auto",
+      "created_at": "2026-07-18T14:21:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_019",
+      "subject_id": "evt_005_verification_auto",
+      "predicate": "preceded",
+      "object_id": "evt_006_edit_final",
+      "created_at": "2026-07-18T14:24:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_020",
+      "subject_id": "evt_006_edit_final",
+      "predicate": "preceded",
+      "object_id": "evt_007_human_review",
+      "created_at": "2026-07-18T14:30:00Z",
+      "dataset_layer": "synthetic"
+    },
+    {
+      "edge_id": "edge_021",
+      "subject_id": "evt_007_human_review",
+      "predicate": "preceded",
+      "object_id": "evt_008_publication",
+      "created_at": "2026-07-18T14:35:00Z",
+      "dataset_layer": "synthetic"
+    }
+  ]
+}

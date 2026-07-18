@@ -1,0 +1,39 @@
+{
+  "dataset_id": "ai-provenance-corpus",
+  "title": "AI Provenance Corpus",
+  "version": "0.1.0",
+  "release_date": "2026-07-18",
+  "description": "A machine-readable corpus of provenance events for AI-assisted artifact production workflows.",
+  "license": {
+    "data": "CC0-1.0",
+    "code": "Apache-2.0"
+  },
+  "languages": [
+    "en"
+  ],
+  "formats": [
+    "JSONL",
+    "JSON Schema"
+  ],
+  "schema_version": "0.1.0",
+  "record_counts": {
+    "artifacts": 1,
+    "events": 8,
+    "sources": 3,
+    "edges": 21
+  },
+  "layers": [
+    "synthetic",
+    "public",
+    "reference",
+    "research"
+  ],
+  "maintainers": [
+    {
+      "name": "Brandon Himpfen"
+    }
+  ],
+  "repository": "https://github.com/brandonhimpfen/ai-provenance-corpus",
+  "doi": null,
+  "generated_at": "2026-07-18T00:00:00Z"
+}

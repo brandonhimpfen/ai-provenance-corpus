@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-provenance-corpus/schemas/event.schema.json",
+  "title": "AI Provenance Corpus Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "artifact_id",
+    "timestamp",
+    "dataset_layer",
+    "actor"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[A-Za-z0-9_.:-]+$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "retrieval",
+        "generation",
+        "citation",
+        "edit",
+        "verification",
+        "human_review",
+        "publication",
+        "transformation",
+        "import",
+        "other"
+      ]
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^art_[A-Za-z0-9_.:-]+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset_layer": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "public",
+        "reference",
+        "research"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actor_id",
+        "actor_type"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "pattern": "^agt_[A-Za-z0-9_.:-]+$"
+        },
+        "actor_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "model",
+            "tool",
+            "system",
+            "organization",
+            "unknown"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "input_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "parent_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^evt_[A-Za-z0-9_.:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^src_[A-Za-z0-9_.:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "retrieval": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "keyword",
+            "semantic",
+            "hybrid",
+            "graph",
+            "manual",
+            "api",
+            "other"
+          ]
+        },
+        "query_hash": {
+          "$ref": "#/$defs/hash"
+        },
+        "documents_considered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "documents_returned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ranking_method": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "object",
+      "properties": {
+        "citation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "style": {
+          "type": "string"
+        },
+        "support_assessment": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "partially_supports",
+            "does_not_support",
+            "not_assessed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "edit": {
+      "type": "object",
+      "properties": {
+        "operation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "factual",
+              "structural",
+              "stylistic",
+              "citation",
+              "safety",
+              "privacy",
+              "formatting",
+              "other"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "change_summary": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "cross_reference",
+            "primary_source_check",
+            "automated_rule",
+            "schema_validation",
+            "calculation",
+            "expert_review",
+            "other"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "passed_with_changes",
+            "failed",
+            "inconclusive"
+          ]
+        },
+        "claims_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "claims_supported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer_role": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "approved_with_changes",
+            "changes_requested",
+            "rejected"
+          ]
+        },
+        "changes_requested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rubric": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "restricted",
+            "private"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "$ref": "#/$defs/confidence"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "software": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "retrieval"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "retrieval",
+          "source_ids"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "generation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "model",
+          "output_version"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "citation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "citation",
+          "source_ids"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "edit"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "edit",
+          "output_version"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "verification"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "human_review"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "review"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "publication"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "publication"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hash": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256",
+            "sha512",
+            "blake3"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "retrieval": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "citation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "verification": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "editorial": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

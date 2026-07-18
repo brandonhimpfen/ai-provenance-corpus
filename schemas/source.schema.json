@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-provenance-corpus/schemas/source.schema.json",
+  "title": "AI Provenance Corpus Source",
+  "type": "object",
+  "required": [
+    "source_id",
+    "source_type",
+    "title",
+    "accessed_at",
+    "dataset_layer"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^src_[A-Za-z0-9_.:-]+$"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "webpage",
+        "paper",
+        "dataset",
+        "book",
+        "documentation",
+        "repository",
+        "database",
+        "api",
+        "human",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "publisher": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publication_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset_layer": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "public",
+        "reference",
+        "research"
+      ]
+    },
+    "license": {
+      "type": "string"
+    },
+    "content_binding": {
+      "$ref": "#/$defs/hash"
+    },
+    "authority_observation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "authority_method": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hash": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256",
+            "sha512",
+            "blake3"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "retrieval": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "citation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "verification": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "editorial": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

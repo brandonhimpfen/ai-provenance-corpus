@@ -1,0 +1,22 @@
+{
+  "title": "AI Provenance Corpus",
+  "description": "A machine-readable corpus of provenance events for AI-assisted artifact production workflows.",
+  "upload_type": "dataset",
+  "publication_date": "2026-07-18",
+  "creators": [
+    {
+      "name": "Himpfen, Brandon"
+    }
+  ],
+  "license": "cc-zero",
+  "keywords": [
+    "AI provenance",
+    "RAG",
+    "verification",
+    "human review",
+    "trust",
+    "dataset"
+  ],
+  "version": "0.1.0",
+  "language": "eng"
+}

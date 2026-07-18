@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this corpus, please cite it using the metadata below."
+title: "AI Provenance Corpus"
+type: dataset
+version: 0.1.0
+date-released: 2026-07-18
+license: CC0-1.0
+authors:
+  - family-names: "Himpfen"
+    given-names: "Brandon"
+abstract: >-
+  A machine-readable corpus of provenance events describing retrieval,
+  generation, citation, editing, verification, human review, and publication
+  in AI-assisted workflows.
+keywords:
+  - artificial intelligence
+  - provenance
+  - retrieval-augmented generation
+  - trust
+  - verification
+  - datasets
+repository-code: "https://github.com/brandonhimpfen/ai-provenance-corpus"

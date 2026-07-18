@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-provenance-corpus/schemas/edge.schema.json",
+  "title": "AI Provenance Corpus Graph Edge",
+  "type": "object",
+  "required": [
+    "edge_id",
+    "subject_id",
+    "predicate",
+    "object_id",
+    "created_at",
+    "dataset_layer"
+  ],
+  "properties": {
+    "edge_id": {
+      "type": "string",
+      "pattern": "^edge_[A-Za-z0-9_.:-]+$"
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "predicate": {
+      "type": "string",
+      "enum": [
+        "used",
+        "generated",
+        "was_generated_by",
+        "was_derived_from",
+        "was_revised_by",
+        "was_verified_by",
+        "was_reviewed_by",
+        "was_published_by",
+        "cited",
+        "retrieved",
+        "preceded",
+        "acted_on",
+        "other"
+      ]
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset_layer": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "public",
+        "reference",
+        "research"
+      ]
+    },
+    "attributes": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

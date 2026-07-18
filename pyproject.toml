@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-provenance-corpus-tools"
+version = "0.1.0"
+description = "Validation and export utilities for the AI Provenance Corpus"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Brandon Himpfen"}]
+
+dependencies = []
+
+[project.optional-dependencies]
+validation = ["jsonschema>=4.22"]
+test = ["pytest>=8.0", "jsonschema>=4.22"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
